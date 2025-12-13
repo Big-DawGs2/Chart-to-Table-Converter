@@ -3,8 +3,13 @@
 A web application that extracts data from chart images and converts them into structured tables.
 
 ## Prerequisites
-- Python 3.8+
-- Node.js & npm
+- **Python 3.8+**
+- **Node.js & npm** (v18+ recommended)
+- **Tesseract OCR**:
+    - **Windows**: Download and install from [UB-Mannheim/tesseract](https://github.com/UB-Mannheim/tesseract/wiki).
+    - **Linux**: `sudo apt-get install tesseract-ocr`
+    - **Mac**: `brew install tesseract`
+    - *Important*: Ensure the Tesseract executable is in your system's PATH, or configure the path in `backend/src/ocr_engine.py` if needed.
 
 ## 1. Start the Backend
 
@@ -44,5 +49,6 @@ A web application that extracts data from chart images and converts them into st
 
 ## 3. Use the App
 1. Open your browser and go to `http://localhost:5173`
-2. Upload a chart image
-3. The system will process it and display the extracted table data
+2. Upload a chart image (PNG, JPG, etc.)
+3. The system will process it using the DePlot + OCR pipeline and display the extracted table data.
+4. You can download the results as a CSV file.
