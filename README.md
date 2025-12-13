@@ -1,12 +1,48 @@
-# VeriChart: Robust Chart De-rendering
+# Chart-to-Table Extraction System
 
-**VeriChart** is a standalone framework for extracting data tables from charts. Unlike standard OCR-based approaches or open-loop models like DePlot, VeriChart utilizes **Multi-Task Instruction Tuning** and a novel **Cycle-Consistency Verification** loop to detect and prevent hallucinations.
+A web application that extracts data from chart images and converts them into structured tables.
 
-## Key Innovations
-1. **Multi-Task Training:** The model is trained simultaneously on De-rendering, Title Extraction, and Visual QA to ensure semantic understanding.
-2. **Self-Verification:** Includes a post-processing module that re-plots the extracted data and compares it structurally to the original image (SSIM) to flag errors.
-3. **Efficiency:** Achieves competitive accuracy using <1% of the training data of state-of-the-art models.
+## Prerequisites
+- Python 3.8+
+- Node.js & npm
 
-## Installation
-```bash
-pip install -r requirements.txt
+## 1. Start the Backend
+
+1. Open a terminal and navigate to the backend directory:
+   ```powershell
+   cd backend
+   ```
+
+2. Install Python dependencies (first time only):
+   ```powershell
+   pip install -r requirements.txt
+   ```
+
+3. Run the backend server:
+   ```powershell
+   python server.py
+   ```
+   *The server will start on `http://127.0.0.1:5000`.*
+
+## 2. Start the Frontend
+
+1. Open a **new** terminal and navigate to the frontend directory:
+   ```powershell
+   cd frontend
+   ```
+
+2. Install dependencies (first time only):
+   ```powershell
+   npm install
+   ```
+
+3. Start the development server:
+   ```powershell
+   npm run dev
+   ```
+   *The frontend will typically start on `http://localhost:5173`.*
+
+## 3. Use the App
+1. Open your browser and go to `http://localhost:5173`
+2. Upload a chart image
+3. The system will process it and display the extracted table data
