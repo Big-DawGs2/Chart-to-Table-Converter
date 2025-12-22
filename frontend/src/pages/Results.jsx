@@ -42,9 +42,9 @@ const Results = () => {
       .then(apiData => {
         // Map backend response to frontend state
         // Backend returns: { success, data: [{}], columns: [], chart_type, accuracy: { score, ssim } }
-        
+
         // Create rows from data array based on columns order
-        const rows = apiData.data.map(row => 
+        const rows = apiData.data.map(row =>
           apiData.columns.map(col => row[col])
         );
 
@@ -69,26 +69,25 @@ const Results = () => {
         }
       })
       .catch(err => {
-        clearTimeout(timeoutId);
-        console.error(err);
-        
+        console.error('API Error:', err);
+
         let errorMessage = 'Connection failed';
         if (err.name === 'AbortError') {
           errorMessage = 'Request timeout - Backend took too long to respond. Make sure the backend server is running.';
         } else if (err.message.includes('fetch')) {
-          errorMessage = 'Cannot connect to backend. Please start the backend server: cd backend && python server.py';
+          errorMessage = 'Cannot connect to backend. Please start the backend server: cd backend && python app.py';
         } else {
           errorMessage = err.message;
         }
-        
+
         // Show error in table format
         setData({
           confidence: 0,
-          headers: ['Error'], 
+          headers: ['Error'],
           rows: [[errorMessage]],
           status: 'error',
-          filename: location.state.file.name,
-          thumbnail: location.state.file.preview,
+          filename: location.state?.file?.name || 'Unknown',
+          thumbnail: location.state?.file?.preview,
         });
         setLoading(false);
       });
@@ -105,6 +104,35 @@ const Results = () => {
       updateExtraction(extractionId, { rows: data.rows, headers: data.headers });
     }
     setIsEditing(false);
+  };
+
+  const handleDownloadJSON = () => {
+    if (!data) return;
+    const jsonString = JSON.stringify(data, null, 2);
+    const blob = new Blob([jsonString], { type: "application/json" });
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = `extraction_${data.filename || "result"}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const handleDownloadCSV = () => {
+    if (!data) return;
+    const headers = data.headers.join(",");
+    const rows = data.rows.map(row => row.join(",")).join("\n");
+    const csvContent = headers + "\n" + rows;
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = `extraction_${data.filename || "result"}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   const toggleEdit = () => {
@@ -136,7 +164,7 @@ const Results = () => {
 
   return (
     <div className="container">
-      <motion.div 
+      <motion.div
         className={styles.resultsWrapper}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -153,7 +181,7 @@ const Results = () => {
             <div className={styles.cardHeader}>
               <h2>Extracted Data</h2>
               <div className={styles.actions}>
-                <button 
+                <button
                   className={isEditing ? styles.saveBtn : styles.editBtn}
                   onClick={isEditing ? handleSave : toggleEdit}
                 >
@@ -169,10 +197,10 @@ const Results = () => {
                     </>
                   )}
                 </button>
-                <button className={styles.downloadBtn}>
+                <button className={styles.downloadBtn} onClick={handleDownloadCSV}>
                   <Download size={16} /> CSV
                 </button>
-                <button className={styles.downloadBtn}>
+                <button className={styles.downloadBtn} onClick={handleDownloadJSON}>
                   <Download size={16} /> JSON
                 </button>
               </div>
@@ -190,7 +218,7 @@ const Results = () => {
                   {data.rows.map((row, i) => (
                     <tr key={i}>
                       {row.map((cell, j) => (
-                        <td 
+                        <td
                           key={j}
                           className={isEditing ? styles.editable : ''}
                           contentEditable={isEditing}
@@ -214,10 +242,10 @@ const Results = () => {
                 <div className={styles.scoreCircle} style={{ '--score': data.confidence * 100 }}>
                   <svg viewBox="0 0 36 36" className={styles.circularChart}>
                     <path className={styles.circleBg} d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    <path 
-                      className={styles.circle} 
-                      strokeDasharray={`${data.confidence * 100}, 100`} 
-                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" 
+                    <path
+                      className={styles.circle}
+                      strokeDasharray={`${data.confidence * 100}, 100`}
+                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                     />
                   </svg>
                   <div className={styles.scoreText}>

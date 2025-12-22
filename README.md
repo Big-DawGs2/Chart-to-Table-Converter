@@ -1,54 +1,46 @@
-# Chart-to-Table Extraction System
+# Chart-To-Table Converter (DePlot Edition)
 
-A web application that extracts data from chart images and converts them into structured tables.
+A powerful full-stack application that uses **Google's DePlot (SOTA)** model to convert chart images into structured data tables.
 
-## Prerequisites
-- **Python 3.8+**
-- **Node.js & npm** (v18+ recommended)
-- **Tesseract OCR**:
-    - **Windows**: Download and install from [UB-Mannheim/tesseract](https://github.com/UB-Mannheim/tesseract/wiki).
-    - **Linux**: `sudo apt-get install tesseract-ocr`
-    - **Mac**: `brew install tesseract`
-    - *Important*: Ensure the Tesseract executable is in your system's PATH, or configure the path in `backend/src/ocr_engine.py` if needed.
+## 🚀 Quick Start
+**Use the One-Click Script (Windows)**
+```powershell
+.\run.ps1
+```
+This launches both the Backend (Flask) and Frontend (React/Vite) automatically.
 
-## 1. Start the Backend
+## 🛠️ Manual Setup
 
-1. Open a terminal and navigate to the backend directory:
-   ```powershell
-   cd backend
-   ```
+### 1. Backend
+The backend uses Python/Flask and Transformers.
+```bash
+cd backend
+pip install -r ../requirements.txt
+python app.py
+```
+*Note: The first run will download the `google/deplot` model (~1GB).*
 
-2. Install Python dependencies (first time only):
-   ```powershell
-   pip install -r requirements.txt
-   ```
+### 2. Frontend
+The frontend is built with React + Vite + Framer Motion.
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-3. Run the backend server:
-   ```powershell
-   python server.py
-   ```
-   *The server will start on `http://127.0.0.1:5000`.*
+## 🌟 Key Features
+- **State-of-the-Art OCR**: Powered by `google/deplot`, specifically fine-tuned for charts.
+- **Smart Parsing**: Automatically detects headers and data rows.
+- **Heuristic Confidence**: Estimates accuracy based on table structure and numeric density.
+- **Modern UI**: Drag-and-drop upload with "Glassmorphism" design.
+- **History**: Saves previous extractions locally.
 
-## 2. Start the Frontend
+## 📂 Project Structure
+- `backend/`: Flask API & Model Logic (`extractor.py`)
+- `frontend/`: React Application
+- `run.ps1`: Launch script
+- `requirements.txt`: Python dependencies
 
-1. Open a **new** terminal and navigate to the frontend directory:
-   ```powershell
-   cd frontend
-   ```
-
-2. Install dependencies (first time only):
-   ```powershell
-   npm install
-   ```
-
-3. Start the development server:
-   ```powershell
-   npm run dev
-   ```
-   *The frontend will typically start on `http://localhost:5173`.*
-
-## 3. Use the App
-1. Open your browser and go to `http://localhost:5173`
-2. Upload a chart image (PNG, JPG, etc.)
-3. The system will process it using the DePlot + OCR pipeline and display the extracted table data.
-4. You can download the results as a CSV file.
+## 📝 Notes
+- Requires a GPU (CUDA) for optimal performance. CPU execution is supported but slower.
+- The model runs locally on your machine.

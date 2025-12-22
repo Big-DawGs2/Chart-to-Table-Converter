@@ -10,3 +10,6 @@ numpy
 requests
 flask
 flask-cors
+peft
+einops
+timm
